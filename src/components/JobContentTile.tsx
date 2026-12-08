@@ -1,4 +1,6 @@
+import { useEffect, useRef } from "react";
 import { GrCalendar } from "react-icons/gr";
+import bind3DHover from "../functions/flip3d";
 import getIdsFromLocalstorage from "../functions/getIdsFromLocalstorage";
 import { getImageCacheUrl } from "../functions/getImageCacheUrl";
 import type { Listing } from "../types";
@@ -10,6 +12,11 @@ import TimePostedAgo from "./TimePostedAgo";
  * on top if the job has one, otherwise the ad is drawn without an image.
  */
 export default function JobContentTile({ Jobs }: { Jobs: Listing[] }) {
+  const singleRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (singleRef.current) bind3DHover(singleRef.current);
+  }, []);
+
   const Job = getIdsFromLocalstorage(Jobs, "job-content-tile", "id");
   if (!Job) return null;
 
@@ -20,7 +27,7 @@ export default function JobContentTile({ Jobs }: { Jobs: Listing[] }) {
 
   return (
     <div className="row desktop-row commercial single-row">
-      <div className="single job-content-single">
+      <div ref={singleRef} className="single job-content-single">
         <article
           className="preview columns large-12 small-12 medium-12 compact commercial-content job-content-tile"
           itemScope
