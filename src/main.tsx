@@ -33,6 +33,11 @@ import type { Article, Frontpage } from "./types/index.ts";
 
 /** kode24 runs multiple react applications in one. Here we try to attach all necessarry applications */
 async function main() {
+  // temporary: lets us check in the browser that the new bundle is live
+  const ASSETS_VERSION = "ny versjon 4.0 (2026-12-08)";
+  (window as unknown as { kode24AssetsVersion?: string }).kode24AssetsVersion =
+    ASSETS_VERSION;
+  console.log(ASSETS_VERSION);
   // the functions below should run regardless.
   const topBarLogo = document.getElementById("top-bar-logo-icon-wrapper");
   if (topBarLogo) bind3DHover(topBarLogo, 60);
