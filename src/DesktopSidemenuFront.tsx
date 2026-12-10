@@ -2,6 +2,8 @@ import { useMemo, useState } from "react";
 import CommentsTileSidebar from "./components/CommentsTileSidebar";
 
 import EventsSidebar from "./components/EventsSidebar.tsx";
+import JulekalenderToplist from "./components/JulekalenderToplist.tsx";
+import KodeDagenCfp from "./components/KodeDagenCfp.tsx";
 import ListingsSidebar from "./components/ListingsSidebar.tsx";
 import { shuffleArray } from "./functions/shuffleArray.ts";
 import type { Frontpage, Listing } from "./types/index.ts";
@@ -18,6 +20,7 @@ export default function DesktopSidemenuFront({
   frontpageData: Frontpage;
 }) {
   // the calendar sits below the comments, so it measures after they have settled
+  const [toplistSettled, setToplistSettled] = useState(0);
   const [commentsMeasured, setCommentsMeasured] = useState(0);
   const [eventsMeasured, setEventsMeasured] = useState(0);
   // memoized so the list isn't shuffled again when the calendar re-measures
@@ -39,8 +42,13 @@ export default function DesktopSidemenuFront({
         title="Anbefalte stillinger"
         listings={premiumJobAds.slice(0, 5)}
       />
+      <JulekalenderToplist
+        onSettled={() => setToplistSettled((count) => count + 1)}
+      />
+      <KodeDagenCfp />
       <CommentsTileSidebar
         comments={frontpageData.newestComments}
+        remeasureKey={toplistSettled}
         onMeasured={() => setCommentsMeasured((count) => count + 1)}
       />
       <EventsSidebar

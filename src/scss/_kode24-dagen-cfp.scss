@@ -1,0 +1,178 @@
+// Call for papers for kode24-dagen. Always dark blue with yellow, like
+// kode24-dagen.no, regardless of the site theme.
+.dagen-cfp {
+  --dg-bg: #020617;
+  --dg-line: rgba(250, 204, 21, 0.28);
+  --dg-text: #f8fafc;
+  --dg-muted: #94a3b8;
+  --dg-yellow: #facc15;
+
+  // same size and spacing as the other cards in the sidebar
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 var(--gutter);
+  overflow: hidden;
+  border: 1px solid var(--dg-line);
+  border-radius: var(--border-radius);
+  background: var(--dg-bg);
+  color: var(--dg-text);
+
+  .dagen-hero {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+    background: #0f172a;
+  }
+
+  .dagen-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.15);
+    opacity: 0.45;
+    // fades out at the bottom into the card
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+  }
+
+  .dagen-pixels {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    image-rendering: pixelated;
+  }
+
+  .dagen-title {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 var(--gutter);
+    text-align: center;
+    pointer-events: none;
+
+    h2 {
+      margin: 6px 0 4px;
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: var(--dg-text);
+    }
+
+    .dagen-version {
+      background: linear-gradient(81deg, #f3d421 2%, #f0db20 35%, #f8a847 67%, #ffd321 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .dagen-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dg-yellow);
+    }
+
+    .dagen-when {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--dg-text);
+    }
+  }
+
+  .dagen-body {
+    padding: calc(var(--gutter) / 1.5);
+  }
+
+  .dagen-lead {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--dg-text);
+  }
+
+  .dagen-formats {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      grid-template-columns: 1.8em 1fr auto;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      padding: 7px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      transition:
+        background-color 0.15s,
+        padding-left 0.15s;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      &:hover {
+        background: rgba(250, 204, 21, 0.08);
+        padding-left: 14px;
+
+        .dagen-format-name {
+          color: var(--dg-yellow);
+        }
+      }
+    }
+
+    .dagen-format-name {
+      font-weight: 700;
+    }
+
+    .dagen-format-length {
+      font-size: 0.85rem;
+      color: var(--dg-muted);
+    }
+  }
+
+  .dagen-deadline {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    color: var(--dg-muted);
+
+    strong {
+      color: var(--dg-yellow);
+    }
+  }
+
+  // the global link styles would add underline and shadows
+  a.dagen-cta,
+  a.dagen-cta:link,
+  a.dagen-cta:visited {
+    display: block;
+    margin-top: 12px;
+    padding: 10px 0;
+    text-align: center;
+    font-weight: 700;
+    color: var(--dg-text) !important;
+    text-decoration: none;
+    background: transparent;
+    border: 1px solid var(--dg-yellow);
+    border-radius: 4px;
+    box-shadow: none;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+
+    &:hover {
+      background: var(--dg-yellow);
+      color: #020617 !important;
+    }
+  }
+}

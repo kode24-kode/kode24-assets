@@ -13,8 +13,11 @@ const FALLBACK_COUNT = 4;
 export default function CommentsTile({
   comments,
   onMeasured,
+  remeasureKey,
 }: {
   comments: Array<Comment>;
+  // changes when content above has been measured, since it moves this card
+  remeasureKey?: number;
   // called when the list has its final height, so content below can measure
   onMeasured?: () => void;
 }) {
@@ -31,6 +34,7 @@ export default function CommentsTile({
     fallback: FALLBACK_COUNT,
     itemCount: comments.length,
     enabled: !showAll,
+    remeasureKey,
     onMeasured,
   });
 
