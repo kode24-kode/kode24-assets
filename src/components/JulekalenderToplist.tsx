@@ -1,9 +1,27 @@
 import { useEffect, useRef, useState } from "react";
+import experisLogo from "../assets/experis-logo.webp";
+import kartverketLogo from "../assets/kartverket-logo.webp";
+import telenorLogo from "../assets/telenor-logo.webp";
 import { startPixelField, startPixelLogo } from "../functions/tomarchyPixels";
 
 const API_URL = "https://tomarchy.kode24.no/api/public/toplist";
 const SITE_URL = "https://tomarchy.kode24.no";
 const ROWS = 10;
+
+// sponsors of the calendar, linked to their partner pages
+const SPONSORS = [
+  {
+    name: "Statens kartverk",
+    logo: kartverketLogo,
+    url: "https://partner.kode24.no/statenskartverk",
+  },
+  {
+    name: "Experis",
+    logo: experisLogo,
+    url: "https://partner.kode24.no/experis",
+  },
+  { name: "Telenor", logo: telenorLogo, url: "https://partner.kode24.no/telenor" },
+];
 
 interface ToplistEntry {
   rank: number;
@@ -117,6 +135,22 @@ export default function JulekalenderToplist({
               </li>
             ))}
           </ol>
+          <div className="tomarchy-sponsors">
+            <span className="tomarchy-sponsors-label">Julekalenderen støttes av</span>
+            <div className="tomarchy-sponsors-logos">
+              {SPONSORS.map((sponsor) => (
+                <a
+                  key={sponsor.name}
+                  href={sponsor.url}
+                  target="_blank"
+                  rel="noopener"
+                  title={sponsor.name}
+                >
+                  <img src={sponsor.logo} alt={sponsor.name} loading="lazy" />
+                </a>
+              ))}
+            </div>
+          </div>
           <a className="tomarchy-cta" href={SITE_URL} target="_blank" rel="noopener">
             Bli med i julekalenderen
           </a>

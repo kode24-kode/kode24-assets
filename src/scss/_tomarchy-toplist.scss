@@ -163,6 +163,50 @@
     }
   }
 
+  .tomarchy-sponsors {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #14281b;
+    text-align: center;
+  }
+
+  .tomarchy-sponsors-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: rgba(184, 240, 200, 0.55);
+  }
+
+  .tomarchy-sponsors-logos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 6px;
+
+    // the global link styles would add underline and shadows
+    a,
+    a:link,
+    a:visited {
+      display: flex;
+      align-items: center;
+      box-shadow: none;
+      text-decoration: none;
+      transition: transform 0.15s ease-in-out;
+
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+
+    img {
+      display: block;
+      height: 28px;
+      width: auto;
+      max-width: 100%;
+    }
+  }
+
   // the global link styles would add underline and shadows
   a.tomarchy-cta,
   a.tomarchy-cta:link,
