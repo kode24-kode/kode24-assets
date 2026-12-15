@@ -52,8 +52,12 @@ export default function FrontContent(frontpageData: Frontpage) {
   );
 
   const jobAds = shuffleArray(frontPageDataCopy.jobs);
+  // premium plus ads are scheduled in Sanity ("Pluss-annonser"); the tile picks
+  // a random one of the ads that are live now
   const premiumPlusJobAds = frontPageDataCopy.jobs.filter(
-    (job) => job.premiumPlus,
+    (job) =>
+      job.premiumPlus &&
+      frontPageDataCopy.plusAdsSanity?.some((ad) => ad.jobId === job.id),
   );
 
   /**

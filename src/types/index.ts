@@ -201,6 +201,7 @@ export interface Frontpage {
   companyPartners: [CompanyPartner];
   contentTiles: [ContentTile];
   jobAdsSanity: [ContentTile];
+  plusAdsSanity: [{ jobId: string; showFrom: string; hideFrom: string }];
   partnerAdsSanity: [partnerAds];
   /**
   easterHighscore?: {
