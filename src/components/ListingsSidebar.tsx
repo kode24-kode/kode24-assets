@@ -40,10 +40,10 @@ export default function PremiumListingsSidebar({
         <div className="preview-list-header">
           <h2 className="highlight">{title}</h2>
           <a
-            href="https://www.hsmedia.no/stilling/kode24-stilling"
+            href="https://stilling.hsmedia.no/kode24/"
             className="button action"
           >
-            Se priser
+            Bestill
           </a>
         </div>
         <div className="listing" ref={listRef}>
